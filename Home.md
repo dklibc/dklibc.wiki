@@ -15,6 +15,10 @@ dklibc -- маленькая тестовая реализация библио�
 <H2>Что берём от ядра</H2>
 
 Что берём из заголовочных файлов ядра:
+Kernel headers:
+* /usr/src/linux-2.6.x/include
+* /usr/src/linux-2.6.x/arch/x86/include
+
 <UL>
 <LI>Способ/инфу о том, как сделать системный вызов. Для Linux 32-bit x86 системный вызов делается через <A href="https://github.com/dklibc/dklibc/wiki/Linux-syscall">int 0x80</A>
 <LI>Список системных вызовов для целевой архитектуры. Для Linux x86 список я брал <A href="http://syscalls.kernelgrok.com/">отсюда</A>
@@ -27,6 +31,46 @@ dklibc -- маленькая тестовая реализация библио�
 <LI>Макросы для проверки типа файла: <TT>S_ISREG, S_ISDIR, S_ISBLK, S_ISCHR, ...</TT> и маски для разрешений файла
 </UL>
 
+<H2>Замечания</H2>
+
+Glibc headers:
+* /usr/include
+* /usr/include/linux - copy of the older stable kernel headers
+* /usr/include/asm - too
+* /usr/include/asm-generic - too
+
+Glibc uses a copy of kernel headers from the older stable kernel version 
+(kernel headers are backwards compatible).
+
+* unistd.h - POSIX API functions declarations (provided by glibc)
+* string.h - inline asm string functions
+
+These headers are provided by kernel (since POSIX defines only symbolic 
+names not values of the constants):
+* errno.h - errno codes (ENOENT, EIO, ...)
+* types.h - syscall types (size_t, time_t, pid_t, uid_t, gid_t, time_t, NULL, dev_t, ... )
+* signal.h - signal codes (SIGINT, SIGHUP, ...)
+* fcntl.h - O_RDONLY, O_WRITE, O_RDWR, O_CREAT, O_EXCL, O_TRUNC, O_APPEND, ...
+* stat.h - stat struct and macroses to test stat @mode field: S_ISREG(m), S_ISDIR(m), S_ISCHR(m), S_ISBLK(m), S_ISFIFO(m), S_ISSOCK(m)
+
+Kernel is backward compatible: old syscall versions are supported in 
+new kernels, symbollic constants values don't change. 
+
+Changes summary:
+
+* UID and GID were 16-bit, but now are 32-bit. So, 32-bit versions of 
+syscalls: getuid, getgid, setuid, setgid, chown, ... are added. But if 
+you are using 16-bit versions on 32-bit system that uses 32-bit id's 
+internally you will get only low 16-bits
+   
+* Large file support is adding: 64-bit offsets. So 64-bit versions of 
+file related syscalls are added. If you are using 32-bit versions - you 
+will fail to work with large files (that system itself supports)
+
+Conclusion: most of changes are adding new features in form of new 
+syscalls. Can struct - arg or return value of syscall change? You should 
+monitor new version of kernel and adapt your libc.
+
 <H2>Составные части нашей libc</H2>
 
 <P>Относительно сложные модули: stream, printf, malloc, time. Остальные простые.
@@ -34,13 +78,15 @@ dklibc -- маленькая тестовая реализация библио�
 <UL>
 <LI><TT>syscallN.asm</TT> -- здесь определён символ <TT>_start</TT> -- дефолтное имя для точки входа в программу в формате ELF. После инициализации библиотеки мы вызовем функцию <TT>main</TT> программы
 
+<LI><TT>init.c</TT> -- функция инициализации библиотеки (кучу и stream)
+
 <LI><TT>syscall.c</TT> -- wrappers on syscalls
 
 <LI><TT>malloc.c</TT> -- функции работы с кучей: <TT>malloc</TT>, основанная на системных вызовах <TT>brk/sbrk</TT>, а также <TT>free</TT>, <TT>realloc</TT>, <TT>calloc</TT>
 
-<LI><TT>string.c</TT> -- строковые функции: <TT>strcmp</TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, ... Можно реализовать на асме (см <TT>_string.asm</TT>)
+<LI><TT>string.c</TT> -- строковые функции: <TT>strcmp</TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, <TT>atoi<//TT>... Можно реализовать на асме (см <TT>_string.asm</TT>)
 
-<LI><TT>stream.c</TT> -- он же <TT>FILE *</TT>, он же буферизированный ввод/вывод: <TT>fopen</TT>, <TT>fclose</TT>, <TT>fsee</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>,
+<LI><TT>stream.c</TT> -- он же <TT>FILE *</TT>, он же буферизированный ввод/вывод: <TT>fopen</TT>, <TT>fclose</TT>, <TT>fseek</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>,
  
 <LI><TT>include/stdarg.h</TT>: <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
 
@@ -48,13 +94,9 @@ dklibc -- маленькая тестовая реализация библио�
 
 <LI><TT>time.c</TT>: <TT>strftime</TT>, <TT>time</TT>, <TT>localtime</TT>, <TT>gmtime</TT>, <TT>mktime</TT>
 
-<LI><TT>include/ctype.h</TT>: islower, isupper, isalpha, isdigit, ...
+<LI><TT>include/ctype.h</TT>: <TT>isspace</TT>, <TT>isdigit</TT>, <TT>isalpha</TT>, ...
 
-<LI><TT>getenv</TT>
-<LI><TT>getopt</TT>
-<LI><TT>isspace</TT>, <TT>isdigit</TT>, <TT>isalpha</TT>, ...
-
-<LI>wrappers on <TT>execve</TT>: <TT>execv</TT>, <TT>execl</TT>, ...
+<LI><TT>getenv.c</TT> -- function to get environment var
 
 <LI><TT>socket.c</TT> -- sockets API NOTE: в Linux все сокет-функции вызываются через один единственный syscall
 
@@ -69,3 +111,9 @@ dklibc -- маленькая тестовая реализация библио�
 <LI><TT>utmp.c</TT>,<TT>pwd.c</TT>,<TT>shadow.c</TT>,<TT>grp.c</TT> -- функции для работы с соотв. файлами: <TT>utmp</TT>, <TT>/etc/password</TT>, <TT>/etc/shadow</TT>, <TT>/etc/group</TT>
 </UL>
 
+<H2>Заголовочные файлы</H2>
+
+<UL>
+<LI><TT>include/sys/syscall.h</TT> -- именованные константы системных вызовов
+<LI><TT></TT>
+</UL>
