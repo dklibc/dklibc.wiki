@@ -1,6 +1,6 @@
-''"Person who say it cannot be done should not interrupt person doing it"'' -- Chinese proverb
+''"Person who say it cannot be done should not interrupt person doing it"'' -- Chinese proverb. <A href="http://www.fefe.de/dietlibc/">For here</A>
 
-dklibc -- small and simple realization of libc for x86 32-bit Linux kernel (2.6 and older). I hope may be someone will need it for teaching purposes. On <A href="http://www.fefe.de/dietlibc/">the site of the dietlibc project</A> I saw a great words I like that you can read in the motto: coding byself libc you will get good knowledge of universary design.
+dklibc -- small and simple realization of libc for x86 32-bit Linux kernel (2.6 and older). I hope may be someone will need it for teaching purposes. Coding byself libc you will get good knowledge of universary design.
 
 Sources of <A href="http://www.fefe.de/dietlibc/">dietlibc</A> и <A href="ftp://ftp.kernel.org/pub/linux/libs/klibc">klibc</A> are quite readable and I recommend you to investigate them -- may be you will get some interesting tip.
 
