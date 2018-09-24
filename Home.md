@@ -33,16 +33,16 @@ dklibc -- маленькая тестовая реализация библио�
 <LI><TT>start.asm</TT> -- здесь должен быть определён символ <TT>_start</TT> -- дефолтное имя для точки входа в программу в формате ELF. После инициализации библиотеки мы вызовем функцию <TT>main</TT> программы
 <LI>wrappers on syscalls
 <LI><TT>malloc</TT>, основанный на системных вызовах <TT>brk/sbrk</TT> (а также <TT>free</TT>, <TT>realloc</TT>, <TT>calloc</TT>)
-<LI>Cтроковые функции: <TT>strcmp></TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, ... Некоторые можно реализовать на асме
-<LI>stream (он же FILE *, он же буферизированный ввод/вывод): fopem, fclose, fseek, fread, fwrite, gets, getchar, fgetc, puts, fputs, fflush, 
-<LI>stdarg.h: va_list, va_start, va_arg
-<LI>printf (vprintf, sprintf, snprintf, fprintf, ...) -- все они есть оболочки над vsnprintf
-<LI>time: strftime, time, localtime, gmtime, mktime
-<LI>getenv
-<LI>getopt
-<LI>isspace, isdigit, isalpha, ...
-<LI>wrappers on execve: execv, execl, ...
-<LI>exit
-<LI>Функции для чтения директорий: opendir, closedir, readdir, struct DIR
+<LI>Cтроковые функции: <TT>strcmp</TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, ... Некоторые можно реализовать на асме
+<LI>stream (он же FILE *, он же буферизированный ввод/вывод): <TT>fopen</TT>, <TT>fclose</TT>, <TT>fsee</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>, 
+<LI><TT>stdarg.h</TT>: <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
+<LI><TT>printf</TT> (<TT>vprintf</TT>, <TT>sprintf</TT>, <TT>snprintf</TT>, <TT>fprintf</TT>, ...) -- все они есть оболочки над <TT>vsnprintf</TT>
+<LI>time: <TT>strftime</TT>, <TT>time</TT>, <TT>localtime</TT>, <TT>gmtime</TT>, <TT>mktime</TT>
+<LI><TT>getenv</TT>
+<LI><TT>getopt</TT>
+<LI><TT>isspace</TT>, <TT>isdigit</TT>, <TT>isalpha</TT>, ...
+<LI>wrappers on <TT>execve</TT>: <TT>execv</TT>, <TT>execl</TT>, ...
+<LI><TT>exit</TT>
+<LI>Функции для чтения директорий: <TT>opendir</TT>, <TT>closedir</TT>, <TT>readdir</TT>, <TT>struct DIR</TT>
 </UL>
 
