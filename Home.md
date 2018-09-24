@@ -107,9 +107,11 @@ monitor new version of kernel and adapt your libc.
 <LI><TT>utmp.c</TT>,<TT>pwd.c</TT>,<TT>shadow.c</TT>,<TT>grp.c</TT> -- функции для работы с соотв. файлами: <TT>utmp</TT>, <TT>/etc/password</TT>, <TT>/etc/shadow</TT>, <TT>/etc/group</TT>
 </UL>
 
-## Заголовочные файлы
+==Заголовочные файлы==
 
-* <TT>include/sys/syscall.h</TT> -- именованные константы системных вызовов
-* <TT>include/ctype.h</TT>: macros <TT>isspace</TT>, <TT>isdigit</TT>, <TT>isalpha</TT>, ...
-* <TT>include/stdarg.h</TT>: macros <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
+* <TT>sys/syscall.h</TT> -- именованные константы системных вызовов
+* <TT>ctype.h</TT>: macros <TT>isspace</TT>, <TT>isdigit</TT>, <TT>isalpha</TT>, ...
+* <TT>stdarg.h</TT>: macros <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
+* <TT>errno.h</TT>: named errno constants (<TT>EIO</TT>, <TT>EINTR</TT>, ...)
+* <TT>unistd.h</TT>: POSIX API
 
