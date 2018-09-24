@@ -88,13 +88,9 @@ monitor new version of kernel and adapt your libc.
 
 <LI><TT>stream.c</TT> -- он же <TT>FILE *</TT>, он же буферизированный ввод/вывод: <TT>fopen</TT>, <TT>fclose</TT>, <TT>fseek</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>,
  
-<LI><TT>include/stdarg.h</TT>: <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
-
 <LI><TT>printf.c</TT>: <TT>vprintf</TT>, <TT>sprintf</TT>, <TT>snprintf</TT>, <TT>fprintf</TT>, ... -- все они есть оболочки над <TT>vsnprintf</TT>
 
 <LI><TT>time.c</TT>: <TT>strftime</TT>, <TT>time</TT>, <TT>localtime</TT>, <TT>gmtime</TT>, <TT>mktime</TT>
-
-<LI><TT>include/ctype.h</TT>: <TT>isspace</TT>, <TT>isdigit</TT>, <TT>isalpha</TT>, ...
 
 <LI><TT>getenv.c</TT> -- function to get environment var
 
@@ -111,9 +107,9 @@ monitor new version of kernel and adapt your libc.
 <LI><TT>utmp.c</TT>,<TT>pwd.c</TT>,<TT>shadow.c</TT>,<TT>grp.c</TT> -- функции для работы с соотв. файлами: <TT>utmp</TT>, <TT>/etc/password</TT>, <TT>/etc/shadow</TT>, <TT>/etc/group</TT>
 </UL>
 
-<H2>Заголовочные файлы</H2>
+##Заголовочные файлы
 
-<UL>
-<LI><TT>include/sys/syscall.h</TT> -- именованные константы системных вызовов
-<LI><TT></TT>
-</UL>
+*<TT>include/sys/syscall.h</TT> -- именованные константы системных вызовов
+*<TT>include/ctype.h</TT>: macros <TT>isspace</TT>, <TT>isdigit</TT>, <TT>isalpha</TT>, ...
+*<TT>include/stdarg.h</TT>: macros <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
+
