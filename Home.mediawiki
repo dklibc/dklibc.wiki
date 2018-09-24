@@ -71,41 +71,26 @@ Conclusion: most of changes are adding new features in form of new
 syscalls. Can struct - arg or return value of syscall change? You should 
 monitor new version of kernel and adapt your libc.
 
-<H2>Составные части нашей libc</H2>
+==Modules of dklibc==
 
-<P>Относительно сложные модули: stream, printf, malloc, time. Остальные простые.
+<P>Relatively complex modules: stream, printf, malloc, time. The rest are simple.
 
-<UL>
-<LI><TT>syscallN.asm</TT> -- здесь определён символ <TT>_start</TT> -- дефолтное имя для точки входа в программу в формате ELF. После инициализации библиотеки мы вызовем функцию <TT>main</TT> программы
+* <TT>syscallN.asm</TT> -- здесь определён символ <TT>_start</TT> -- дефолтное имя для точки входа в программу в формате ELF. После инициализации библиотеки мы вызовем функцию <TT>main</TT> программы
+* <TT>init.c</TT> -- функция инициализации библиотеки (кучу и stream)
+* <TT>syscall.c</TT> -- wrappers on syscalls
+* <TT>malloc.c</TT> -- функции работы с кучей: <TT>malloc</TT>, основанная на системных вызовах <TT>brk/sbrk</TT>, а также <TT>free</TT>, <TT>realloc</TT>, <TT>calloc</TT>
+* <TT>string.c</TT> -- строковые функции: <TT>strcmp</TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, <TT>atoi<//TT>... Можно реализовать на асме (см <TT>_string.asm</TT>)
+* <TT>stream.c</TT> -- он же <TT>FILE *</TT>, он же буферизированный ввод/вывод: <TT>fopen</TT>, <TT>fclose</TT>, <TT>fseek</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>
+* <TT>printf.c</TT>: <TT>vprintf</TT>, <TT>sprintf</TT>, <TT>snprintf</TT>, <TT>fprintf</TT>, ... -- все они есть оболочки над <TT>vsnprintf</TT>
+* <TT>time.c</TT>: <TT>strftime</TT>, <TT>time</TT>, <TT>localtime</TT>, <TT>gmtime</TT>, <TT>mktime</TT>
+* <TT>getenv.c</TT> -- function to get environment var
+* <TT>socket.c</TT> -- sockets API NOTE: в Linux все сокет-функции вызываются через один единственный syscall
+* <TT>dir.c</TT> -- функции для чтения директорий: <TT>opendir</TT>, <TT>closedir</TT>, <TT>readdir</TT>
+* <TT>syslog.c</TT> -- функции для передачи сообщений демону syslogd: <TT>openlog</TT>, <TT>syslog</TT>
+* <TT>getopt.c</TT> -- функция для парсинга аргументов командной строки
+* <TT>getpass.c</TT> -- функция для чтения пароля с терминала без его эхо-повтора на терминале
+* <TT>utmp.c</TT>,<TT>pwd.c</TT>,<TT>shadow.c</TT>,<TT>grp.c</TT> -- функции для работы с соотв. файлами: <TT>utmp</TT>, <TT>/etc/password</TT>, <TT>/etc/shadow</TT>, <TT>/etc/group</TT>
 
-<LI><TT>init.c</TT> -- функция инициализации библиотеки (кучу и stream)
-
-<LI><TT>syscall.c</TT> -- wrappers on syscalls
-
-<LI><TT>malloc.c</TT> -- функции работы с кучей: <TT>malloc</TT>, основанная на системных вызовах <TT>brk/sbrk</TT>, а также <TT>free</TT>, <TT>realloc</TT>, <TT>calloc</TT>
-
-<LI><TT>string.c</TT> -- строковые функции: <TT>strcmp</TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, <TT>atoi<//TT>... Можно реализовать на асме (см <TT>_string.asm</TT>)
-
-<LI><TT>stream.c</TT> -- он же <TT>FILE *</TT>, он же буферизированный ввод/вывод: <TT>fopen</TT>, <TT>fclose</TT>, <TT>fseek</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>,
- 
-<LI><TT>printf.c</TT>: <TT>vprintf</TT>, <TT>sprintf</TT>, <TT>snprintf</TT>, <TT>fprintf</TT>, ... -- все они есть оболочки над <TT>vsnprintf</TT>
-
-<LI><TT>time.c</TT>: <TT>strftime</TT>, <TT>time</TT>, <TT>localtime</TT>, <TT>gmtime</TT>, <TT>mktime</TT>
-
-<LI><TT>getenv.c</TT> -- function to get environment var
-
-<LI><TT>socket.c</TT> -- sockets API NOTE: в Linux все сокет-функции вызываются через один единственный syscall
-
-<LI><TT>dir.c</TT> -- функции для чтения директорий: <TT>opendir</TT>, <TT>closedir</TT>, <TT>readdir</TT>, <TT>struct DIR</TT>
-
-<LI><TT>syslog.c</TT> -- функции для передачи сообщений демону syslogd: <TT>openlog</TT>, <TT>syslog</TT>
-
-<LI><TT>getopt.c</TT> -- функция для парсинга аргументов командной строки
-
-<LI><TT>getpass.c</TT> -- функция для чтения пароля с терминала без его эхо-повтора на терминале
-
-<LI><TT>utmp.c</TT>,<TT>pwd.c</TT>,<TT>shadow.c</TT>,<TT>grp.c</TT> -- функции для работы с соотв. файлами: <TT>utmp</TT>, <TT>/etc/password</TT>, <TT>/etc/shadow</TT>, <TT>/etc/group</TT>
-</UL>
 
 ==Заголовочные файлы==
 
