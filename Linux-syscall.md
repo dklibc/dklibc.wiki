@@ -1,18 +1,16 @@
-Linux Syscall -- системный вызов ядра Linux
-
-POSIX стандартизует API. POSIX API реализует libc. Но libc не смогла бы его реализовать без непосредственной поддержки в ядре. Вызов функции ядра называется системным вызовом (syscall). Как именно он происходит, зависит от архитектуры компьютера и ОС. Для Linux на x86 системный вызов осуществляется через <B><TT>int 0x80</TT></B>. Для большинства функций из POSIX API в ядре существует своя соотв. функция. Т.е. соотв. один-к-одному: один вызов функции из POSIX API приводит к одному сустемному вызову. Хотя это не обязательно: обёрточная функция из libc может выполнять больше работы, подготавливая аргументы и вызывая разные системные вызовы.
+POSIX declares API. Libc implements POSIX API. But libc cannot do this without help from kernel. Libc uses kernel functions ("does syscalls") How to do a syscall depends on arch. For x86 Linux syscalls are done by <TT>'''int&nbsp;0x80'''</TT>. The most functions from the POSIX API have a corresponding syscall. One-by-one: one call of POSIX function leads to the single syscall. But there are exceptions from this rule: wrapper libc function can make a great job by preparing args and doing different syscalls.
 
 Для большинства системных вызовов Linux есть своя Си-шная функция в glibc. Для новых системных вызовов появляется свои функции в новой версии библиотеки. На случай, если новая версия ещё не вышла, а вызов юзать нужно, в glibc есть функция-обёртка для делания системного вызова по его номеру: <TT>long syscall(long number, ...)</TT>. для номеров вызовов. Её первый аргумент -- номер вызова, далее -- аргументы вызова. Она возвращает то значение, которое ей вернул вызов (обычно это 0-OK или -1 в случае ошибки). При ошибке она устанавливает код ошибки в <TT>errno</TT>.
 
-<TT>sys/syscall.h</TT> -- здесь объявлены символьны константы (<TT>SYS_bla_bla</TT>)
+<TT>sys/syscall.h</TT> -- here symbolic constants of syscalls numbers are(<TT>SYS_bla_bla</TT>)
 
-Для любителей всё знать: вызов можно делать самому ручками на асме. Для этого номер функции кладём в EAX, остальные аргументы по порядку в: EBX, ECX, EDX, ESI, EDI, EBP. Дёргаем прерывание 0x80: int 0x80. Ответ получаем в EAX.
+For asm-masters: function number store in <TT>EAX</TT>, the rest syscall args store into (by order): <TT>EBX, ECX, EDX, ESI, EDI, EBP</TT>. int&nbsp;0x80. Result will be in <TT>EAX</TT>.
 
-Пример:
+Example:
 <PRE>
 mov eax, 1	; Exit syscall
 xor ebx, ebx	; exit code = 0
 int 0x80	; Do it!
 </PRE>
 
-Для сравнения: Ядро BSD принимает аргументы системного вызова через стек.
+Compare: BSD kernel gets syscall args from the stack.
