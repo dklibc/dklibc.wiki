@@ -23,8 +23,7 @@ names not values of the constants):
 
 * <TT>errno.h</TT> -- errno codes (<TT>ENOENT</TT>, <TT>EIO</TT>, <TT>EINTR</TT>...)
 * <TT>types.h</TT> -- syscall types (<TT>size_t</TT>, <TT>time_t</TT>, <TT>pid_t</TT>, <TT>uid_t</TT>, <TT>gid_t</TT>, <TT>time_t</TT>, <TT>NULL</TT>, <TT>dev_t</TT>, ... )
-* <TT>signal.h</TT> -- signal codes (<TT>SIGINT</TT>, <TT>SIGHUP</TT>, <TT>SIGKILL</TT>...) and
-<TT>SIG_SETMASK</TT>, <TT>SIG_BLOCK</TT>, <TT>SIG_UNBLOCK</TT>
+* <TT>signal.h</TT> -- signal codes (<TT>SIGINT</TT>, <TT>SIGHUP</TT>, <TT>SIGKILL</TT>...) and <TT>SIG_SETMASK</TT>, <TT>SIG_BLOCK</TT>, <TT>SIG_UNBLOCK</TT>
 * <TT>fcntl.h</TT> -- <TT>O_RDONLY</TT>, <TT>O_WRITE</TT>, <TT>O_RDWR</TT>, <TT>O_CREAT</TT>, <TT>O_EXCL</TT>, <TT>O_TRUNC</TT>, <TT>O_APPEND</TT>, ...
 * <TT>stat.h</TT> -- stat struct and macros to test stat @mode field: <TT>S_ISREG(m)</TT>, <TT>S_ISDIR(m)</TT>, <TT>S_ISCHR(m)</TT>, <TT>S_ISBLK(m)</TT>, <TT>S_ISFIFO(m)</TT>, <TT>S_ISSOCK(m)</TT>
 * <TT>dirent.h</TT> -- dirent struct
@@ -33,14 +32,8 @@ NOTE: Kernel is backward compatible: old syscall versions are supported in  new 
 
 Changes summary:
 
-* UID and GID were 16-bit, but now are 32-bit. So, 32-bit versions of 
-syscalls: getuid, getgid, setuid, setgid, chown, ... are added. But if 
-you are using 16-bit versions on 32-bit system that uses 32-bit id's 
-internally you will get only low 16-bits
-   
-* Large file support is adding: 64-bit offsets. So 64-bit versions of 
-file related syscalls are added. If you are using 32-bit versions - you 
-will fail to work with large files (that system itself supports)
+* UID and GID were 16-bit, but now are 32-bit. So, 32-bit versions of syscalls: getuid, getgid, setuid, setgid, chown, ... are added. But if you are using 16-bit versions on 32-bit system that uses 32-bit id's internally you will get only low 16-bits
+* Large file support is adding: 64-bit offsets. So 64-bit versions of file related syscalls are added. If you are using 32-bit versions - you will fail to work with large files (that system itself supports)
 
 Conclusion: most of changes are adding new features in form of new 
 syscalls. Can struct -- arg or return value of syscall change? You should 
