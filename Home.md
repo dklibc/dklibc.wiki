@@ -18,7 +18,7 @@ dklibc -- маленькая тестовая реализация библио�
 <UL>
 <LI>Способ/инфу о том, как сделать системный вызов. Для Linux 32-bit x86 системный вызов делается через <A href="https://github.com/dklibc/dklibc/wiki/Linux-syscall">int 0x80</A>
 <LI>Список системных вызовов для целевой архитектуры. Для Linux x86 список я брал <A href="http://syscalls.kernelgrok.com/">отсюда</A>
-<LI>Значения констант errno: <TT>EIO, ENOENT, EINTR, ...</TT> <U>NOTE: Дело в том, что POSIX определяет только имена разных констант, а вот их конкретные значения зависят от ядра</U>
+<LI>Значения констант errno: <TT>EIO, ENOENT, EINTR, ...</TT> NOTE: Дело в том, что POSIX определяет только имена разных констант, а вот их конкретные значения зависят от ядра
 <LI>Значения констант <TT>SIGALRM, SIGTERM, SIGKILL, ...</TT>
 <LI>Значения констант <TT>SIG_SETMASK, SIG_BLOCK, SIG_UNBLOCK</TT> для функции <TT>sigprocmask</TT>
 <LI>Значения констант <TT>O_RDONLY, O_WRONLY, O_RDWR, O_APPEND, O_TRUNC, ...</TT>
