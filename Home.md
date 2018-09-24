@@ -34,7 +34,7 @@ dklibc -- маленькая тестовая реализация библио�
 <LI>wrappers on syscalls
 <LI><TT>malloc</TT>, основанный на системных вызовах <TT>brk/sbrk</TT> (а также <TT>free</TT>, <TT>realloc</TT>, <TT>calloc</TT>)
 <LI>Cтроковые функции: <TT>strcmp</TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, ... Некоторые можно реализовать на асме
-<LI>stream (он же FILE *, он же буферизированный ввод/вывод): <TT>fopen</TT>, <TT>fclose</TT>, <TT>fsee</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>, 
+<LI>stream (он же <TT>FILE *</TT>, он же буферизированный ввод/вывод): <TT>fopen</TT>, <TT>fclose</TT>, <TT>fsee</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>, 
 <LI><TT>stdarg.h</TT>: <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
 <LI><TT>printf</TT> (<TT>vprintf</TT>, <TT>sprintf</TT>, <TT>snprintf</TT>, <TT>fprintf</TT>, ...) -- все они есть оболочки над <TT>vsnprintf</TT>
 <LI>time: <TT>strftime</TT>, <TT>time</TT>, <TT>localtime</TT>, <TT>gmtime</TT>, <TT>mktime</TT>
