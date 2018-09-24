@@ -29,20 +29,43 @@ dklibc -- маленькая тестовая реализация библио�
 
 <H2>Составные части нашей libc</H2>
 
+<P>Относительно сложные модули: stream, printf, malloc, time. Остальные простые.
+
 <UL>
-<LI><TT>start.asm</TT> -- здесь должен быть определён символ <TT>_start</TT> -- дефолтное имя для точки входа в программу в формате ELF. После инициализации библиотеки мы вызовем функцию <TT>main</TT> программы
-<LI>wrappers on syscalls
-<LI><TT>malloc</TT>, основанный на системных вызовах <TT>brk/sbrk</TT> (а также <TT>free</TT>, <TT>realloc</TT>, <TT>calloc</TT>)
-<LI>Cтроковые функции: <TT>strcmp</TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, ... Некоторые можно реализовать на асме
-<LI>stream (он же <TT>FILE *</TT>, он же буферизированный ввод/вывод): <TT>fopen</TT>, <TT>fclose</TT>, <TT>fsee</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>, 
-<LI><TT>stdarg.h</TT>: <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
-<LI><TT>printf</TT> (<TT>vprintf</TT>, <TT>sprintf</TT>, <TT>snprintf</TT>, <TT>fprintf</TT>, ...) -- все они есть оболочки над <TT>vsnprintf</TT>
-<LI>time: <TT>strftime</TT>, <TT>time</TT>, <TT>localtime</TT>, <TT>gmtime</TT>, <TT>mktime</TT>
+<LI><TT>syscallN.asm</TT> -- здесь определён символ <TT>_start</TT> -- дефолтное имя для точки входа в программу в формате ELF. После инициализации библиотеки мы вызовем функцию <TT>main</TT> программы
+
+<LI><TT>syscall.c</TT> -- wrappers on syscalls
+
+<LI><TT>malloc.c</TT> -- функции работы с кучей: <TT>malloc</TT>, основанная на системных вызовах <TT>brk/sbrk</TT>, а также <TT>free</TT>, <TT>realloc</TT>, <TT>calloc</TT>
+
+<LI><TT>string.c</TT> -- строковые функции: <TT>strcmp</TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, ... Можно реализовать на асме (см <TT>_string.asm</TT>)
+
+<LI><TT>stream.c</TT> -- он же <TT>FILE *</TT>, он же буферизированный ввод/вывод: <TT>fopen</TT>, <TT>fclose</TT>, <TT>fsee</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>,
+ 
+<LI><TT>include/stdarg.h</TT>: <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
+
+<LI><TT>printf.c</TT>: <TT>vprintf</TT>, <TT>sprintf</TT>, <TT>snprintf</TT>, <TT>fprintf</TT>, ... -- все они есть оболочки над <TT>vsnprintf</TT>
+
+<LI><TT>time.c</TT>: <TT>strftime</TT>, <TT>time</TT>, <TT>localtime</TT>, <TT>gmtime</TT>, <TT>mktime</TT>
+
+<LI><TT>include/ctype.h</TT>: islower, isupper, isalpha, isdigit, ...
+
 <LI><TT>getenv</TT>
 <LI><TT>getopt</TT>
 <LI><TT>isspace</TT>, <TT>isdigit</TT>, <TT>isalpha</TT>, ...
+
 <LI>wrappers on <TT>execve</TT>: <TT>execv</TT>, <TT>execl</TT>, ...
-<LI><TT>exit</TT>
-<LI>Функции для чтения директорий: <TT>opendir</TT>, <TT>closedir</TT>, <TT>readdir</TT>, <TT>struct DIR</TT>
+
+<LI><TT>socket.c</TT> -- sockets API NOTE: в Linux все сокет-функции вызываются через один единственный syscall
+
+<LI><TT>dir.c</TT> -- функции для чтения директорий: <TT>opendir</TT>, <TT>closedir</TT>, <TT>readdir</TT>, <TT>struct DIR</TT>
+
+<LI><TT>syslog.c</TT> -- функции для передачи сообщений демону syslogd: <TT>openlog</TT>, <TT>syslog</TT>
+
+<LI><TT>getopt.c</TT> -- функция для парсинга аргументов командной строки
+
+<LI><TT>getpass.c</TT> -- функция для чтения пароля с терминала без его эхо-повтора на терминале
+
+<LI><TT>utmp.c</TT>,<TT>pwd.c</TT>,<TT>shadow.c</TT>,<TT>grp.c</TT> -- функции для работы с соотв. файлами: <TT>utmp</TT>, <TT>/etc/password</TT>, <TT>/etc/shadow</TT>, <TT>/etc/group</TT>
 </UL>
 
