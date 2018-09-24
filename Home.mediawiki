@@ -12,7 +12,7 @@ dklibc -- маленькая тестовая реализация библио�
 
 Т.о. для GCC компиляции и линковка с dklibc вместо стандартной будет такая: <PRE>gcc -nostdlib -o myprog myprog.c -I/include/dklibc -l:/usr/lib/dklibc.a</PRE>
 
-<H2>Что берём от ядра</H2>
+==Что берём от ядра==
 
 Что берём из заголовочных файлов ядра:
 Kernel headers:
