@@ -1,10 +1,10 @@
-<cite>"Person who say it cannot be done should not interrupt person doing it"</cite> -- Chinese proverb
+''"Person who say it cannot be done should not interrupt person doing it"'' -- Chinese proverb
 
 dklibc -- small and simple realization of libc for x86 32-bit Linux kernel (2.6 and older). I hope may be someone will need it for teaching purposes. On <A href="http://www.fefe.de/dietlibc/">the site of the dietlibc project</A> I saw a great words I like that you can read in the motto: coding byself libc you will get good knowledge of universary design.
 
 Sources of <A href="http://www.fefe.de/dietlibc/">dietlibc</A> и <A href="ftp://ftp.kernel.org/pub/linux/libs/klibc">klibc</A> are quite readable and I recommend you to investigate them -- may be you will get some interesting tip.
 
-==dklibc compilation==
+==Compilation==
 
 For compilation of the several asm modules you need FASM. For compilation of the C modules you need any C compiler (GCC isn't mandatory). The resulted object modules are added to an archive (static lib) -- <TT>dklibc.a</TT> This lib you need to statically link to your program.
 
@@ -43,7 +43,7 @@ Conclusion: most of changes are adding new features in form of new
 syscalls. Can struct -- arg or return value of syscall change? You should 
 monitor new version of kernel and adapt your libc.
 
-==Modules of dklibc==
+==Modules==
 
 Relatively complex modules: stream, printf, malloc, time. The rest are simple.
 
