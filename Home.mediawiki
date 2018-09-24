@@ -4,36 +4,19 @@ dklibc -- маленькая тестовая реализация библио�
 
 Для компиляции ассемблерных исходников я юзал fasm. Для компиляции Сишных исходников подойдёт любой Сишный компилятор (не обязательно GCC). Получившиеся объектные файлы модулей запихиваются в архив (статическую библиотеку) -- <TT>dklibc.a</TT>, которую можно линковать к вашей программе. Вуаля!
 
-<H2>Линковка</H2>
+==Linking==
 
-Любой Сишный компилятор неявно линкует к вашей программе стандартную Сишную библиотеку. Но часть её функций реализованы под теми же именами в моей библиотеке (в том числе и символ <TT>_start</TT> -- дефолтная для линкера точка входа в программу), поэтому будет конфликт -- нужно заставить отказаться компилятор от неявной линковки стандартной библиотеки. Для GCC это делает опция <TT>-nostdlib</TT> (она эвивалентна двум другим: <TT>-nostartfiles -nodefaultlibs</TT>).
+Any C compiler automatically link system libc with your program. We need to use dklibc instead. Option <TT>-nostdlib</TT> does the job (it's equivalent to <TT>-nostartfiles -nodefaultlibs</TT>). Also will be better if a compiler will use dklibc headers instead of system libc headers. So, compilation line should be like this: <TT>gcc -nostdlib -o myprog myprog.c -I/include/dklibc -l:/usr/lib/dklibc.a</TT>
 
-Так же будет лучше, если компилятор будет использовать заголовочные файлы dklibc, а не стандартные. Для GCC: укажите путь к заголовочным файлам библиотеки опцией <TT>-I</TT>.
+==What info we need to know==
 
-Т.о. для GCC компиляции и линковка с dklibc вместо стандартной будет такая: <PRE>gcc -nostdlib -o myprog myprog.c -I/include/dklibc -l:/usr/lib/dklibc.a</PRE>
-
-==Что берём от ядра==
-
-Что берём из заголовочных файлов ядра:
-Kernel headers:
-* /usr/src/linux-2.6.x/include
-* /usr/src/linux-2.6.x/arch/x86/include
-
-* Способ/инфу о том, как сделать системный вызов. Для Linux 32-bit x86 системный вызов делается через <A href="https://github.com/dklibc/dklibc/wiki/Linux-syscall">int 0x80</A>
-* Список системных вызовов для целевой архитектуры. Для Linux x86 список я брал <A href="http://syscalls.kernelgrok.com/">отсюда</A>
-
-==Glibc==
-
-Glibc headers:
-* <TT>/usr/include</TT>
-* <TT>/usr/include/linux</TT> -- copy of the older stable kernel headers
-* <TT>/usr/include/asm</TT> -- copy of the older stable kernel headers
-* <TT>/usr/include/asm-generic</TT> -- copy of the older stable kernel headers
-
-NOTE: Glibc uses a copy of kernel headers from the older stable kernel version 
-(kernel headers are backwards compatible).
+* How to make a syscall. For Linux 32-bit x86 syscall is made by <A href="https://github.com/dklibc/dklibc/wiki/Linux-syscall">int 0x80</A>
+* Syscall list. I got the list from <A href="http://syscalls.kernelgrok.com/">here</A>
 
 ==Kernel headers==
+
+* /usr/src/linux-2.6.x/include
+* /usr/src/linux-2.6.x/arch/x86/include
 
 These headers are provided by kernel (since POSIX defines only symbolic 
 names not values of the constants):
