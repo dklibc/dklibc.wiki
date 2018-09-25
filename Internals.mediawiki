@@ -5,7 +5,7 @@ Relatively complex modules: stream, printf, malloc, time. The rest are simple.
 ==What info we need to know==
 
 * How to make a syscall. For Linux 32-bit x86 syscall is made by <A href="https://github.com/dklibc/dklibc/wiki/Linux-syscall">int 0x80</A>
-* Syscall list. I got the list from <A href="http://syscalls.kernelgrok.com/">here</A>
+* List of the Linux syscalls. I got it from <A href="http://syscalls.kernelgrok.com/">here</A>
 
 ==Kernel headers==
 
