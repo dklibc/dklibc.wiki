@@ -1,6 +1,6 @@
 ''"Person who say it cannot be done should not interrupt person doing it"'' -- Chinese proverb. <A href="http://www.fefe.de/dietlibc/">From here</A>
 
-dklibc -- small and simple realization of libc for x86 32-bit Linux kernel (2.6 and older). I hope may be someone will use it for teaching purposes. Coding libc byself will get you good knowledge of universe design))
+dklibc -- small and simple realization of libc for x86 32-bit Linux kernel (2.6 and older). I hope may be someone will use it for teaching purposes. Coding libc byself will get you good knowledge of universe design)) Main part of the dklibc I wrote in Feb-March, 2016.
 
 Sources of <A href="http://www.fefe.de/dietlibc/">dietlibc</A> и <A href="ftp://ftp.kernel.org/pub/linux/libs/klibc">klibc</A> are quite readable and I recommend you to investigate them. May be you will get some interesting tips from there.
 
