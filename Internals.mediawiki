@@ -6,14 +6,20 @@ Relatively complex modules: stream, printf, malloc, time. The rest are simple.
 
 * How to make a syscall. For Linux 32-bit x86 syscall is made by <A href="https://github.com/dklibc/dklibc/wiki/Linux-syscall">int 0x80</A>
 * List of the Linux syscalls. I got it from <A href="http://syscalls.kernelgrok.com/">here</A>
+* List of the standard C functions, POSIX API, standard headers
 
 ==Kernel headers==
 
+POSIX defines:
+* Only symbolic names not values of the constants
+* Only names and type of some structs fields -- exact struct depends on system
+* Only names of some types
+
+So, we need grab system depending info from kernel headers. Look for them here:
 * /usr/src/linux-2.6.x/include
 * /usr/src/linux-2.6.x/arch/x86/include
 
-These headers are provided by kernel (since POSIX defines only symbolic 
-names not values of the constants):
+This ones we need (incomplete list):
 * <TT>errno.h</TT> -- errno codes (<TT>ENOENT</TT>, <TT>EIO</TT>, <TT>EINTR</TT>...)
 * <TT>types.h</TT> -- syscall types (<TT>size_t</TT>, <TT>time_t</TT>, <TT>pid_t</TT>, <TT>uid_t</TT>, <TT>gid_t</TT>, <TT>time_t</TT>, <TT>dev_t</TT>, ... )
 * <TT>signal.h</TT> -- signal codes (<TT>SIGINT</TT>, <TT>SIGHUP</TT>, <TT>SIGKILL</TT>...) and <TT>SIG_SETMASK</TT>, <TT>SIG_BLOCK</TT>, <TT>SIG_UNBLOCK</TT>
@@ -21,10 +27,8 @@ names not values of the constants):
 * <TT>stat.h</TT> -- <TT>struct stat</TT> and macros to test stat <TT>mode</TT> field: <TT>S_ISREG(m)</TT>, <TT>S_ISDIR(m)</TT>, <TT>S_ISCHR(m)</TT>, <TT>S_ISBLK(m)</TT>, <TT>S_ISFIFO(m)</TT>, <TT>S_ISSOCK(m)</TT>
 * <TT>dirent.h</TT> -- dirent struct
 
-NOTE: Kernel is backward compatible: old syscall versions are supported in  new kernels, symbollic constants values don't change. 
-
-Changes summary:
+Kernel is backward compatible: old syscall versions are supported in  new kernels, symbolic constants values don't change. Changes summary:
 * UID and GID were 16-bit, but now are 32-bit. So, 32-bit versions of syscalls <TT>getuid, getgid, setuid, setgid, chown</TT>, ... are added. But if you are using 16-bit versions on 32-bit system that uses 32-bit id's internally you will get only low 16-bits
 * Large file support is adding: 64-bit offsets. So 64-bit versions of file related syscalls are added. If you are using 32-bit versions -- you will fail to work with large files (that system itself supports)
 
-Conclusion: most of changes are adding new features in form of new syscalls. Can struct -- arg or return value of syscall change? You should monitor new version of kernel and adapt your libc.
+Conclusion: most of changes are adding new features in form of new syscalls. Can struct, arg or return value of syscall change? You should monitor new version of kernel and adapt your libc.
