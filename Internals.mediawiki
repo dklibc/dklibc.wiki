@@ -1,3 +1,7 @@
+Relatively complex modules: stream, printf, malloc, time. The rest are simple.
+
+<TT>_start</TT> symbol -- default program entry point in ELF format is defined in <TT>syscallN.asm</TT>. After initialization calls function <TT>main</TT>
+
 ==What info we need to know==
 
 * How to make a syscall. For Linux 32-bit x86 syscall is made by <A href="https://github.com/dklibc/dklibc/wiki/Linux-syscall">int 0x80</A>
@@ -10,27 +14,17 @@
 
 These headers are provided by kernel (since POSIX defines only symbolic 
 names not values of the constants):
-
 * <TT>errno.h</TT> -- errno codes (<TT>ENOENT</TT>, <TT>EIO</TT>, <TT>EINTR</TT>...)
-* <TT>types.h</TT> -- syscall types (<TT>size_t</TT>, <TT>time_t</TT>, <TT>pid_t</TT>, <TT>uid_t</TT>, <TT>gid_t</TT>, <TT>time_t</TT>, <TT>NULL</TT>, <TT>dev_t</TT>, ... )
+* <TT>types.h</TT> -- syscall types (<TT>size_t</TT>, <TT>time_t</TT>, <TT>pid_t</TT>, <TT>uid_t</TT>, <TT>gid_t</TT>, <TT>time_t</TT>, <TT>dev_t</TT>, ... )
 * <TT>signal.h</TT> -- signal codes (<TT>SIGINT</TT>, <TT>SIGHUP</TT>, <TT>SIGKILL</TT>...) and <TT>SIG_SETMASK</TT>, <TT>SIG_BLOCK</TT>, <TT>SIG_UNBLOCK</TT>
 * <TT>fcntl.h</TT> -- <TT>O_RDONLY</TT>, <TT>O_WRITE</TT>, <TT>O_RDWR</TT>, <TT>O_CREAT</TT>, <TT>O_EXCL</TT>, <TT>O_TRUNC</TT>, <TT>O_APPEND</TT>, ...
-* <TT>stat.h</TT> -- stat struct and macros to test stat @mode field: <TT>S_ISREG(m)</TT>, <TT>S_ISDIR(m)</TT>, <TT>S_ISCHR(m)</TT>, <TT>S_ISBLK(m)</TT>, <TT>S_ISFIFO(m)</TT>, <TT>S_ISSOCK(m)</TT>
+* <TT>stat.h</TT> -- <TT>struct stat</TT> and macros to test stat <TT>mode</TT> field: <TT>S_ISREG(m)</TT>, <TT>S_ISDIR(m)</TT>, <TT>S_ISCHR(m)</TT>, <TT>S_ISBLK(m)</TT>, <TT>S_ISFIFO(m)</TT>, <TT>S_ISSOCK(m)</TT>
 * <TT>dirent.h</TT> -- dirent struct
 
 NOTE: Kernel is backward compatible: old syscall versions are supported in  new kernels, symbollic constants values don't change. 
 
 Changes summary:
+* UID and GID were 16-bit, but now are 32-bit. So, 32-bit versions of syscalls <TT>getuid, getgid, setuid, setgid, chown</TT>, ... are added. But if you are using 16-bit versions on 32-bit system that uses 32-bit id's internally you will get only low 16-bits
+* Large file support is adding: 64-bit offsets. So 64-bit versions of file related syscalls are added. If you are using 32-bit versions -- you will fail to work with large files (that system itself supports)
 
-* UID and GID were 16-bit, but now are 32-bit. So, 32-bit versions of syscalls: getuid, getgid, setuid, setgid, chown, ... are added. But if you are using 16-bit versions on 32-bit system that uses 32-bit id's internally you will get only low 16-bits
-* Large file support is adding: 64-bit offsets. So 64-bit versions of file related syscalls are added. If you are using 32-bit versions - you will fail to work with large files (that system itself supports)
-
-Conclusion: most of changes are adding new features in form of new 
-syscalls. Can struct -- arg or return value of syscall change? You should 
-monitor new version of kernel and adapt your libc.
-
-==Modules==
-
-Relatively complex modules: stream, printf, malloc, time. The rest are simple.
-
-* <TT>syscallN.asm</TT> -- here is defined <TT>_start</TT> symbol -- default program entry point in ELF format. After initialization calls function <TT>main</TT>
+Conclusion: most of changes are adding new features in form of new syscalls. Can struct -- arg or return value of syscall change? You should monitor new version of kernel and adapt your libc.
