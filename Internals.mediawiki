@@ -16,8 +16,8 @@ POSIX defines:
 * Only names of some types
 
 So, we need grab system depending info from kernel headers. Look for them here:
-* /usr/src/linux-2.6.x/include
-* /usr/src/linux-2.6.x/arch/x86/include
+* <TT>/usr/src/linux-2.6.x/include</TT>
+* <TT>/usr/src/linux-2.6.x/arch/x86/include</TT>
 
 This ones we need (incomplete list):
 * <TT>errno.h</TT> -- errno codes (<TT>ENOENT</TT>, <TT>EIO</TT>, <TT>EINTR</TT>...)
