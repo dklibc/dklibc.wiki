@@ -21,14 +21,13 @@ Standard C:
 * Printf: <TT>vprintf</TT>, <TT>sprintf</TT>, <TT>snprintf</TT>, <TT>fprintf</TT>, ... ''NOTE: all of them are wrappers on <TT>vsnprintf</TT>''
 * Time functions: <TT>strftime</TT>, <TT>time</TT>, <TT>localtime</TT>, <TT>gmtime</TT>, <TT>mktime</TT>
 * <TT>stdarg.h</TT> macros: <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
-* <TT>errno</TT>
-* <TT>strerror</TT>
+* <TT>errno</TT>, <TT>strerror</TT>
 * <TT>sleep</TT>
+* <TT>exit</TT>
 
 BSD Sockets:
 * <TT>htons, htonl, ntohs, ntohl</TT>
-* <TT>socket, bind, accept, listen, connect, recv, send, recvfrom, sendto, shutdown, getpeername, getsockname</TT>, ... 
-''NOTE: in Linux there is single entry point for all socket syscalls'' 
+* <TT>socket, bind, accept, listen, connect, recv, send, recvfrom, sendto, shutdown, getpeername, getsockname</TT>, ... //''just a wrappers for a single entry point in kernel'' 
 
 POSIX:
 * Syscalls: <TT>open, close, read, write, lseek, fork, execve, execv, execl, brk, sbrk, kill, chdir, rename, time, dup, dup2, pipe, truncate, sync, wait, waitpid, getpid, ioctl, unlink, link, utime, mkdir, chown, chmod, getcwd, getuid, getgid, alarm, signal, uname, sigprocmask, setuid, setgid, pause, mknod, mount, umount, reboot, umask</TT>, ...
