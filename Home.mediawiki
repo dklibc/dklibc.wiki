@@ -2,7 +2,7 @@
 
 dklibc -- small and simple realization of libc for x86 32-bit Linux kernel (2.6 and older). I hope may be someone will use it for teaching purposes. Coding libc byself will get you good knowledge of universe design))
 
-Sources of <A href="http://www.fefe.de/dietlibc/">dietlibc</A> и <A href="ftp://ftp.kernel.org/pub/linux/libs/klibc">klibc</A> are quite readable and I recommend you to investigate them -- may be you will get some interesting tips.
+Sources of <A href="http://www.fefe.de/dietlibc/">dietlibc</A> и <A href="ftp://ftp.kernel.org/pub/linux/libs/klibc">klibc</A> are quite readable and I recommend you to investigate them. May be you will get some interesting tips from there.
 
 ==Compilation==
 
