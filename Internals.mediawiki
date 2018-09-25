@@ -34,25 +34,3 @@ monitor new version of kernel and adapt your libc.
 Relatively complex modules: stream, printf, malloc, time. The rest are simple.
 
 * <TT>syscallN.asm</TT> -- here is defined <TT>_start</TT> symbol -- default program entry point in ELF format. After initialization calls function <TT>main</TT>
-* <TT>init.c</TT> -- init dklibc function (init heap and stream)
-* <TT>syscall.c</TT> -- wrappers on syscalls
-* <TT>malloc.c</TT> -- heap functions: <TT>malloc</TT> based on <TT>brk/sbrk</TT> syscall, also <TT>free</TT>, <TT>realloc</TT>, <TT>calloc</TT>
-* <TT>string.c</TT> -- string functions: <TT>strcmp</TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, <TT>atoi<//TT>... They can be written in asm too (see <TT>_string.asm</TT>)
-* <TT>stream.c</TT> -- <TT>FILE *</TT>, buffered I/O: <TT>fopen</TT>, <TT>fclose</TT>, <TT>fseek</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>
-* <TT>printf.c</TT>: <TT>vprintf</TT>, <TT>sprintf</TT>, <TT>snprintf</TT>, <TT>fprintf</TT>, ... -- all of them are wrappers on <TT>vsnprintf</TT>
-* <TT>time.c</TT>: <TT>strftime</TT>, <TT>time</TT>, <TT>localtime</TT>, <TT>gmtime</TT>, <TT>mktime</TT>
-* <TT>getenv.c</TT> -- function to get environment var
-* <TT>socket.c</TT> -- sockets API. NOTE: in Linux there is single entry point for all socket syscalls
-* <TT>dir.c</TT> -- functions for reading dirs: <TT>opendir</TT>, <TT>closedir</TT>, <TT>readdir</TT>
-* <TT>syslog.c</TT> -- functions for sending messages to syslogd: <TT>openlog</TT>, <TT>syslog</TT>
-* <TT>getopt.c</TT> -- functions for parsing command line args
-* <TT>getpass.c</TT> -- function to get password from terminal without echo
-* <TT>utmp.c</TT>,<TT>pwd.c</TT>,<TT>shadow.c</TT>,<TT>grp.c</TT> -- functions to work with the files: <TT>utmp</TT>, <TT>/etc/password</TT>, <TT>/etc/shadow</TT>, <TT>/etc/group</TT>
-
-==Headers==
-
-* <TT>sys/syscall.h</TT> -- named constants of syscalls numbers
-* <TT>ctype.h</TT>: macros <TT>isspace</TT>, <TT>isdigit</TT>, <TT>isalpha</TT>, ...
-* <TT>stdarg.h</TT>: macros <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
-* <TT>errno.h</TT>: named errno constants (<TT>EIO</TT>, <TT>EINTR</TT>, ...)
-* <TT>unistd.h</TT>: POSIX API
