@@ -14,7 +14,7 @@ Any C compiler automatically link system libc with your program. We need to use 
 
 ==List of implemented functions==
 
-Standart C:
+Standard C:
 * String functions: <TT>strcmp</TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, <TT>atoi</TT>
 * Heap functions: <TT>malloc</TT> based on <TT>brk/sbrk</TT> syscall, also <TT>free</TT>, <TT>realloc</TT>, <TT>calloc</TT>
 * Stream (<TT>FILE *</TT>, buffered I/O): <TT>fopen</TT>, <TT>fclose</TT>, <TT>fseek</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>
