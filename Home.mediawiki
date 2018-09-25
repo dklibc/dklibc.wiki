@@ -12,4 +12,28 @@ For compilation of the several asm modules you need FASM. For compilation of the
 
 Any C compiler automatically link system libc with your program. We need to use dklibc instead. Option <TT>-nostdlib</TT> does the job (it's equivalent to <TT>-nostartfiles -nodefaultlibs</TT>). Also will be better if a compiler will use dklibc headers instead of system libc headers. So, compilation line should be like this: <TT>gcc -nostdlib -o myprog myprog.c -I/include/dklibc -l:/usr/lib/dklibc.a</TT>
 
+==List of implemented functions==
 
+Standart C:
+* String functions: <TT>strcmp</TT>, <TT>strcpy</TT>, <TT>strlen</TT>, <TT>strchr</TT>, <TT>memcpy</TT>, <TT>memmove</TT>, <TT>memcmp</TT>, <TT>memset</TT>, <TT>atoi</TT>
+* Heap functions: <TT>malloc</TT> based on <TT>brk/sbrk</TT> syscall, also <TT>free</TT>, <TT>realloc</TT>, <TT>calloc</TT>
+* Stream (<TT>FILE *</TT>, buffered I/O): <TT>fopen</TT>, <TT>fclose</TT>, <TT>fseek</TT>, <TT>fread</TT>, <TT>fwrite</TT>, <TT>gets</TT>, <TT>getchar</TT>, <TT>fgetc</TT>, <TT>puts</TT>, <TT>fputs</TT>, <TT>fflush</TT>
+* Printf: <TT>vprintf</TT>, <TT>sprintf</TT>, <TT>snprintf</TT>, <TT>fprintf</TT>, ... NOTE: all of them are wrappers on <TT>vsnprintf</TT>
+* Time functions: <TT>strftime</TT>, <TT>time</TT>, <TT>localtime</TT>, <TT>gmtime</TT>, <TT>mktime</TT>
+* <TT>stdarg.h</TT> macros: <TT>va_list</TT>, <TT>va_start</TT>, <TT>va_arg</TT>
+* <TT>errno</TT>
+* <TT>strerror</TT>
+* <TT>sleep</TT>
+
+BSD Sockets:
+* <TT>htons, htonl, ntohs, ntohl</TT>
+* <TT>socket, bind, accept, listen, connect, recv, send, recvfrom, sendto, shutdown, getpeername, getsockname</TT>, ... 
+NOTE: in Linux there is single entry point for all socket syscalls 
+
+POSIX:
+* Syscalls: <TT>open, close, read, write, lseek, fork, execve, execv, execl, brk, sbrk, kill, chdir, rename, time, dup, dup2, pipe, truncate, sync, wait, waitpid, getpid, ioctl, unlink, link, utime, mkdir, chown, chmod, getcwd, getuid, getgid, alarm, signal, uname, sigprocmask, setuid, setgid, pause, mknod, mount, umount, reboot, umask</TT>, ...
+* <TT>getenv</TT>, <TT>getopt</TT>
+* Functions for sending messages to syslogd: <TT>openlog</TT>, <TT>syslog</TT>
+* Functions for reading dirs: <TT>opendir</TT>, <TT>closedir</TT>, <TT>readdir</TT>
+* <TT>getpass</TT> -- function to get password from terminal without echo 
+* Functions to work with the files: <TT>utmp</TT>, <TT>/etc/password</TT>, <TT>/etc/shadow</TT>, <TT>/etc/group</TT>
