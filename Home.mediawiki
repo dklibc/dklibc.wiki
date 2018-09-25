@@ -10,7 +10,7 @@ For compilation of the several asm modules you need FASM. For compilation of the
 
 ==Linking==
 
-Any C compiler automatically link system libc with your program. We need to use dklibc instead. Option <TT>-nostdlib</TT> does the job (it's equivalent to <TT>-nostartfiles -nodefaultlibs</TT>). Also will be better if a compiler will use dklibc headers instead of system libc headers. So, compilation line should be like this: <TT>gcc -nostdlib -o myprog myprog.c -I/include/dklibc -l:/usr/lib/dklibc.a</TT>
+Any C compiler automatically link system libc with your program. We need to use dklibc instead. GCC option <TT>-nostdlib</TT> does the job (it's equivalent to <TT>-nostartfiles -nodefaultlibs</TT>). Also will be better if a compiler will use dklibc headers instead of system libc headers. So, compilation line for GCC should be like this: <TT>gcc -nostdlib -o myprog myprog.c -I/include/dklibc -l:/usr/lib/dklibc.a</TT>
 
 ==List of implemented functions==
 
