@@ -1,6 +1,6 @@
 Relatively complex modules: stream, printf, malloc, time. The rest are simple.
 
-<TT>_start</TT> symbol -- default program entry point in ELF format is defined in <TT>syscallN.asm</TT>. After initialization calls function <TT>main</TT>
+<TT>_start</TT> symbol -- default program entry point (in ELF format) is defined in <TT>syscallN.asm</TT>. After initialization calls function <TT>main</TT>
 
 ==What info we need to know==
 
